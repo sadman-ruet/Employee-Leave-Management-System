@@ -1,0 +1,103 @@
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside
+    [class.w-64]="sidebarOpen"
+    [class.w-16]="!sidebarOpen"
+    class="bg-gray-800 text-white flex flex-col transition-all duration-300"
+    style="min-width: 64px;"
+  >
+    <div class="p-4 flex items-center justify-between" 
+        [class.flex-col]="!sidebarOpen">
+
+      <div class="flex items-center space-x-2">
+        @if(sidebarOpen){
+            <i class="fa fa-briefcase text-xl"></i>
+            <span class="text-lg font-semibold">Admin</span>
+        }
+      </div>
+        <div class="flex items-center">
+            <button (click)="toggleSidebar()" class="p-2 hover:bg-gray-700 rounded">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="mt-4 flex-1 flex flex-col">
+    
+    <a (click)="navigate('employee')"
+        class="flex w-full items-center p-3 hover:bg-gray-700 cursor-pointer transition-all duration-300" [class.justify-center]="!sidebarOpen">
+        <i class="fa fa-users text-center"></i>
+        @if (sidebarOpen) {
+        <span
+            class="ml-3 transition-all duration-300 whitespace-nowrap overflow-hidden"
+            [class.opacity-100]="sidebarOpen"
+            [class.opacity-0]="!sidebarOpen"
+            [class.max-w-[180px]]="sidebarOpen"
+            [class.max-w-0]="!sidebarOpen"
+            [class.translate-x-0]="sidebarOpen"
+            [class.-translate-x-2]="!sidebarOpen">
+            Employees</span>
+        }
+    </a>
+
+    <a (click)="navigate('balance')"
+        class="flex w-full items-center p-3 hover:bg-gray-700 cursor-pointer transition-all duration-300" [class.justify-center]="!sidebarOpen">
+        <i class="fa fa-list text-center"></i>
+        @if (sidebarOpen) {
+        <span
+  class="ml-3 transition-all duration-300 whitespace-nowrap overflow-hidden"
+  [class.opacity-100]="sidebarOpen"
+  [class.opacity-0]="!sidebarOpen"
+  [class.max-w-[180px]]="sidebarOpen"
+  [class.max-w-0]="!sidebarOpen"
+  [class.translate-x-0]="sidebarOpen"
+  [class.-translate-x-2]="!sidebarOpen"
+>Leave Balance</span>
+        }
+    </a>
+
+    <a (click)="navigate('leave-request')"
+        class="flex w-full items-center p-3 hover:bg-gray-700 cursor-pointer transition-all duration-300" [class.justify-center]="!sidebarOpen">
+        <i class="fa fa-calendar text-center"></i>
+        @if (sidebarOpen) {
+<span
+  class="ml-3 transition-all duration-300 whitespace-nowrap overflow-hidden"
+  [class.opacity-100]="sidebarOpen"
+  [class.opacity-0]="!sidebarOpen"
+  [class.max-w-[180px]]="sidebarOpen"
+  [class.max-w-0]="!sidebarOpen"
+  [class.translate-x-0]="sidebarOpen"
+  [class.-translate-x-2]="!sidebarOpen"
+>Leave Requests</span>
+        }
+    </a>
+
+    </nav>
+
+
+    <div class="p-4 border-t border-gray-700">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+            @if(sidebarOpen){
+            <i class="fa fa-user-circle text-2xl"></i>
+            }
+          <div *ngIf="sidebarOpen" class="leading-tight">
+            <div class="text-sm">{{ username }}</div>
+            <button (click)="logout()" class="text-xs text-red-300 hover:underline mt-1">Logout</button>
+          </div>
+        </div>
+
+        <button *ngIf="!sidebarOpen" (click)="logout()" class="p-2 text-red-300">
+          <i class="fa fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content / router outlet -->
+  <main class="flex-1 bg-gray-50 overflow-auto">
+    <div class="p-6">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
